@@ -18,7 +18,7 @@ button,textarea{font:inherit;color:inherit}button{border:0;background:none;curso
 .top b{font:700 20px Comfortaa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top img{height:44px}.top .g{flex:1}
 .pill{min-height:42px;padding:0 17px;border-radius:99px;background:#fff;color:var(--navy2);font-weight:900;font-size:17px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}a.pill{text-decoration:none}.pill:is(a,button):hover{background:#FFF3C4}.pill svg,.st svg{width:19px;height:19px}
 #fit{width:calc(1300px*var(--k));height:calc(764px*var(--k));margin:0 auto;position:relative}
-#book{position:absolute;left:0;top:0;width:1300px;height:764px;transform:scale(var(--k));transform-origin:0 0;perspective:2800px}
+#book{position:absolute;left:0;top:0;width:1300px;height:764px;transform:scale(var(--k));transform-origin:0 0}
 .slot{position:absolute;top:0;width:650px;height:764px}.slot.r{left:650px}
 .pg{position:absolute;inset:0;background:#F8FBFF;padding:28px 44px 44px 42px;display:flex;flex-direction:column;box-shadow:0 26px 50px -20px rgba(10,30,70,.6)}
 .pg.l{border-radius:26px 5px 5px 26px}.pg.r{border-radius:5px 26px 26px 5px;padding:28px 42px 44px 44px}
@@ -27,7 +27,7 @@ button,textarea{font:inherit;color:inherit}button{border:0;background:none;curso
 .pg::after{content:"";position:absolute;top:0;bottom:0;width:44px;pointer-events:none}.pg.l::after{right:0;background:linear-gradient(270deg,rgba(36,74,134,.2),transparent)}.pg.r::after{left:0;background:linear-gradient(90deg,rgba(36,74,134,.2),transparent)}
 .in{flex:1;display:flex;flex-direction:column;min-height:0;position:relative;z-index:1}
 .fo{position:absolute;left:42px;right:42px;bottom:13px;display:flex;justify-content:space-between;font-size:15px;color:var(--mute);z-index:1;pointer-events:none}
-.leaf{position:absolute;top:0;width:650px;height:764px;transform-style:preserve-3d;z-index:5}.leaf .pg{backface-visibility:hidden;-webkit-backface-visibility:hidden}.leaf .bk{transform:rotateY(180deg)}
+leaf .pg{backface-visibility:hidden;-webkit-backface-visibility:hidden}.leaf .bk{transform:rotateY(180deg)}
 .bar{display:flex;align-items:center;justify-content:center;gap:14px;height:76px;position:relative;z-index:8;color:#fff;font-family:Comfortaa}
 .go{font:700 18px Comfortaa;min-height:50px;padding:0 28px;border-radius:99px;background:#fff;color:var(--navy2);box-shadow:0 5px 0 rgba(15,35,75,.45)}.go.m{background:var(--sun);color:var(--ink)}.go:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(15,35,75,.45)}.go:disabled{opacity:.45;cursor:default}
 .dots{display:flex;gap:7px}.dots button{width:15px;height:15px;border-radius:50%;background:rgba(255,255,255,.38);position:relative}.dots button::after{content:"";position:absolute;inset:-13px -4px}.dots .ok{background:var(--sun)}.dots .on{outline:3px solid #fff;outline-offset:2px}
@@ -87,6 +87,11 @@ dialog{margin:auto;width:min(560px,94vw);max-height:90vh;border:0;border-radius:
 <nav class="bar" aria-label="Страницы"><button class="go" id="prev">Назад</button><div class="dots" id="dots"></div><button class="go m" id="next">Дальше</button></nav>
 <canvas id="cf"></canvas>
 <dialog id="dlg" aria-labelledby="dh"><h2 id="dh"></h2><div class="toc" id="dl"></div><div class="do"><button class="btn2 m" id="dx">Закрыть</button><button class="btn2" id="dr">Начать урок заново</button></div></dialog>
+<style>
+/* page turn: one sheet at a time, no 3D, nothing leaves the book */
+.pg>.sh{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(20,35,60,.42),rgba(20,35,60,.12));opacity:0;pointer-events:none;z-index:9}
+.pg{isolation:isolate;z-index:0}.turn{z-index:2;pointer-events:none;will-change:transform}
+</style>
 <script>
 const G=(x,y,s,inner,o={})=>`<g transform="translate(${x} ${y}) scale(${(o.flip?-1:1)*s} ${s}) rotate(${o.r||0})">${inner}</g>`;
 const cl=(x,y,s,op=1)=>G(x,y,s,`<path d="M-34 12C-52 12 -52 -10 -34 -10C-32 -30 -4 -32 2 -16C14 -26 34 -16 30 -2C44 0 42 12 30 12z" fill="#fff" opacity="${op}"/>`);
@@ -269,10 +274,13 @@ function make(l,i){const a=el('section','pg l'),b=el('section','pg r'),A=el('div
 const first=l=>{const i=L[l].sp.findIndex((_,k)=>!got(l,k));return i<0?0:i};
 function hear(A){const h=$('.hear',A);if(!h)return;h.hidden=true;let on=false;const sh=()=>{let v=[];try{v=speechSynthesis.getVoices().filter(x=>/^ru/i.test(x.lang))}catch(e){}if(!v.length)return;h.hidden=false;h.onclick=()=>{if(on){speechSynthesis.cancel();return}const u=new SpeechSynthesisUtterance(T1.join(' '));u.voice=v[0];u.lang='ru-RU';u.rate=.88;on=true;h.textContent='Остановить';u.onend=u.onerror=()=>{on=false;h.textContent='Послушать'};speechSynthesis.speak(u)}};sh();try{speechSynthesis.addEventListener('voiceschanged',sh)}catch(e){}}
 function nav(){const[l,i]=S.at,h=l<0;$('#ttl').textContent=h?'Облачко рассказывает':slim.matches?`Урок ${l+1}`:`Урок ${l+1}. ${L[l].n}`;$('#sum').innerHTML=STAR.replace('<svg','<svg class="y" style="fill:#FFC21F"')+(h?L.reduce((a,_,k)=>a+lsum(k),0):`${lsum(l)} из ${L[l].sp.length*3}`);$('#toc').hidden=$('#home').hidden=h;$('#lib').hidden=!h;$('.bar').style.visibility=h?'hidden':'';if(h)return;$('#prev').textContent=i?'Назад':'К урокам';$('#next').textContent=i===L[l].sp.length-1?'К урокам':'Дальше';$('#dots').innerHTML=L[l].sp.map((x,k)=>`<button class="${got(l,k)?'ok':''}${k===i?' on':''}" data-k="${k}" aria-label="${k+1}. ${x.t}"></button>`).join('');$$('#dots button').forEach(b=>b.onclick=()=>open(l,+b.dataset.k))}
+/* old sheet folds to the spine, then the new one unfolds on the other side */
+function turn(from,to,over,under,newTop,done){const old=from.firstElementChild,prev=to.firstElementChild;from.prepend(under);to.append(newTop);const og=e=>e===from?(from.id==='L'?'100% 50%':'0 50%'):(to.id==='L'?'100% 50%':'0 50%');old.style.transformOrigin=og(from);newTop.style.transformOrigin=og(to);[old,newTop].forEach(p=>{p.classList.add('turn');p.append(el('i','sh'))});over();
+ const T=300,a=old.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:T,easing:'cubic-bezier(.5,0,.9,.6)',fill:'both'}),b=newTop.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:T+60,delay:T,easing:'cubic-bezier(.1,.4,.4,1)',fill:'both'});
+ old.lastElementChild.animate([{opacity:0},{opacity:1}],{duration:T,fill:'both'});const s=newTop.lastElementChild;s.animate([{opacity:1},{opacity:0}],{duration:T+60,delay:T,fill:'both'});let end=0;const fin=()=>{if(end)return;end=1;old.remove();prev.remove();s.remove();newTop.classList.remove('turn');newTop.style.transformOrigin='';b.cancel();done()};b.onfinish=fin;setTimeout(fin,T*2+400)}
 function open(l,i,quick){if(busy)return;const o=S.at,old=o[0]*100+o[1],nw=l*100+i,d=nw>=old?1:-1;stopAll();S.at=[l,i];save();nav();const q=make(l,i),Ls=$('#L'),Rs=$('#R');
  if(quick||nw===old||slim.matches||calm.matches||!Ls.firstChild){Ls.replaceChildren(q.a);Rs.replaceChildren(q.b);q.run();if(slim.matches)scrollTo(0,0);return}
- busy=true;const lf=el('div','leaf');lf.style.left=d>0?'650px':'0';lf.style.transformOrigin=d>0?'0 50%':'650px 50%';const fr=(d>0?Rs:Ls).firstChild,bk=d>0?q.a:q.b;lf.append(fr,bk);bk.classList.add('bk');(d>0?Rs:Ls).replaceChildren(d>0?q.b:q.a);$('#book').append(lf);q.run();
- const an=lf.animate([{transform:'rotateY(0)'},{transform:`rotateY(${d>0?-180:180}deg)`}],{duration:720,easing:'cubic-bezier(.45,.05,.3,1)'}),fin=()=>{bk.classList.remove('bk');(d>0?Ls:Rs).replaceChildren(bk);lf.remove();busy=false};an.onfinish=fin;an.oncancel=fin}
+ busy=true;const done=()=>{busy=false};d>0?turn(Rs,Ls,q.run,q.b,q.a,done):turn(Ls,Rs,q.run,q.a,q.b,done)}
 function fit(){K=Math.max(.68,Math.min((innerWidth-36)/1300,(innerHeight-146)/764,1.5));document.documentElement.style.setProperty('--k',K)}
 addEventListener('resize',fit);slim.addEventListener('change',()=>open(...S.at,1));
 const step=d=>{const[l,i]=S.at;if(l<0)return;const n=i+d;n<0||n>=L[l].sp.length?open(-1,0):open(l,n)};
