@@ -12,8 +12,12 @@
 <meta property="og:url" content="https://daria-lessons.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="covers/oblachko.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Comfortaa';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/comfortaa-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Comfortaa';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/comfortaa-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:200 1000;font-display:swap;src:url(fonts/nunito-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:200 1000;font-display:swap;src:url(fonts/nunito-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
 <style>
 :root{color-scheme:light;--ink:#1E2A44;--navy:#244A86;--mute:#53658A;--sun:#FFD54A;--line:#DCE7F6}
 *{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
@@ -39,6 +43,9 @@ h3{font-size:23px;line-height:1.2;color:var(--navy)}h3 a{text-decoration:none}.a
 .pr{display:flex;align-items:center;gap:12px;font-weight:800;font-size:16px;color:#2D6B4A;margin:2px 0 8px}.pr i{flex:1;height:11px;border-radius:9px;background:#E1ECE6;overflow:hidden}.pr i::after{content:"";display:block;height:100%;width:var(--p);background:#43B07B;border-radius:9px}
 ul{list-style:none;margin:2px -8px 16px}li a{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:4px 10px;border-radius:12px;text-decoration:none;font-weight:700}li a::after{content:"→";color:#8FA6C8;font-weight:800}li a:hover{background:#EAF3FF}li+li{border-top:1px solid #EDF3FB}
 .go{margin-top:auto;text-align:center;padding:12px;border-radius:16px;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;font-size:19px}.go:hover{background:#1B3765}
+/* result for the teacher */
+.rz{background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:0 16px 34px -24px rgba(16,44,96,.55);padding:28px 32px;margin-top:44px}.rz h2{font-size:27px;color:var(--navy);margin-bottom:6px}.rz>p{color:var(--mute);text-wrap:pretty}.rl{list-style:none;margin:16px 0 20px}.rl li{padding:13px 0;border-top:1px solid #E6EEF9}.rl b{display:block;color:var(--navy);font-weight:800}.rl span{display:block;font-size:17px;color:var(--mute)}
+.rf{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.rf label{flex:1 1 250px;font-weight:800;font-size:16px;color:var(--navy)}.rf input{display:block;width:100%;margin-top:5px;font:700 18px Nunito,sans-serif;color:var(--ink);min-height:50px;border:2px solid #B9CDEA;border-radius:15px;padding:0 16px;background:#F8FBFF}.rf button{font:800 18px Nunito,sans-serif;cursor:pointer;min-height:50px;padding:0 24px;border-radius:15px;border:2px solid var(--navy);background:#fff;color:var(--navy)}.rf button.m{background:var(--navy);color:#fff}.rf button:hover{background:#E9F2FE}.rf button.m:hover{background:#1B3765}#rs{min-height:1.5em;margin-top:12px;font-weight:700;color:#2D6B4A}.rz textarea{width:100%;min-height:200px;margin-top:12px;font:600 16px/1.45 Nunito,sans-serif;border:2px solid #B9CDEA;border-radius:15px;padding:12px 16px;color:var(--ink)}
 /* teacher */
 .te{display:flex;align-items:center;gap:26px;flex-wrap:wrap;background:#FFF3CC;border-radius:28px;padding:28px 32px;margin-top:44px}.te img{width:116px;height:116px;border-radius:50%;object-fit:cover}.te div{flex:1 1 320px}.te h2{font-size:27px;margin-bottom:6px}.te p{text-wrap:pretty}.te nav{margin:0;box-shadow:none;background:none;padding:0}.te nav a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:15px;background:var(--navy);color:#fff;text-decoration:none;font-weight:800}
 footer.w{padding-bottom:38px;color:var(--mute)}
@@ -49,14 +56,14 @@ footer.w{padding-bottom:38px;color:var(--mute)}
 </head>
 <body>
 <header><div class="w h"><div><h1 id="h"></h1><p class="sub" id="s"></p><p class="lead" id="x"></p><a class="cta" id="c"></a></div><div class="pic"><img src="covers/hero.webp" alt="" width="960" height="630"><img class="cl" src="covers/oblachko.webp" alt=""></div></div></header>
-<main class="w"><nav id="n" aria-label="Разделы"></nav><div id="l"></div><section class="te" id="t" hidden></section></main>
+<main class="w"><nav id="n" aria-label="Разделы"></nav><div id="l"></div><section class="rz" id="rez" hidden></section><section class="te" id="t" hidden></section></main>
 <footer class="w">Учимся с Дарьей. Русский язык</footer>
 <script src="books.js"></script>
 <script>
 const $=s=>document.querySelector(s),read=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 $('#h').textContent=SITE.title.replace(' с ',' с\u00a0');$('#s').textContent=SITE.subtitle;$('#x').textContent=SITE.text||'';
 // how much of a book is done: counted from what the book itself saved in this browser
-const share=b=>{if(!b.progress)return 0;let s;try{s=JSON.parse(read(b.progress[0]))}catch(e){}if(!s)return 0;const n=s.res?Object.values(s.res).filter(r=>r&&r.total&&r.hist&&r.hist.filter(x=>x!==null&&x!==undefined).length>=r.total).length:Object.values(s.d||{}).filter(x=>x&&x.p!==undefined&&x.p!==null).length;return Math.min(100,Math.round(n/b.progress[1]*100))};
+const share=b=>{if(!b.progress)return 0;let s;try{s=JSON.parse(read(b.progress[0]))}catch(e){}if(!s)return 0;const n=s.res?Object.values(s.res).filter(r=>r&&r.total&&r.hist&&r.hist.filter(x=>x!==null&&x!==undefined).length>=r.total).length:Object.values(s.d||{}).filter(x=>x&&!x.ex&&x.p!==undefined&&x.p!==null).length;return Math.min(100,Math.round(n/b.progress[1]*100))};
 const all=SECTIONS.flatMap(x=>x.books.map(b=>({...b,sec:x.name})));
 function draw(){
  const last=all.find(b=>b.folder===read('daria-last')),f=last||all[0],p=last?share(last):0;
@@ -65,9 +72,19 @@ function draw(){
  $('#l').innerHTML=all.filter(b=>!on||b.sec===SECTIONS[on-1].name).map(b=>{const q=share(b);return `<article class="b" style="--c:${b.color||'#244A86'}"><a class="cv" href="${b.folder}/" tabindex="-1" aria-hidden="true"><img src="${b.cover}" alt=""></a><span class="gr">${b.sec}</span><h3><a href="${b.folder}/">${b.title}</a></h3><p class="ab">${b.about}</p>${q?`<div class="pr" role="img" aria-label="Пройдено ${q}%"><i style="--p:${q}%"></i>${q}%</div>`:''}${b.lessons?.length?`<ul>${b.lessons.map(([t,h])=>`<li><a href="${b.folder}/${h}">${t}</a></li>`).join('')}</ul>`:''}<a class="go" href="${b.folder}/">${q>=100?'Повторить':q?'Продолжить':'Открыть книгу'}</a></article>`}).join('')}
 $('#n').innerHTML=['Все книги',...SECTIONS.map(x=>x.name)].map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${!i}">${x}</button>`).join('');
 $('#n').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#n button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
-draw();addEventListener('pageshow',draw);
 const T=typeof TEACHER==='object'?TEACHER:{},links=[T.telegram&&['Telegram','https://t.me/'+T.telegram.replace(/^@/,'')],T.whatsapp&&['WhatsApp','https://wa.me/'+T.whatsapp.replace(/\D/g,'')],T.email&&['Почта','mailto:'+T.email]].filter(Boolean);
 if(T.about||links.length){$('#t').hidden=false;$('#t').innerHTML=`${T.photo?`<img src="${T.photo}" alt="">`:''}<div><h2>О преподавателе</h2><p>${T.about||''}</p></div>${links.length?`<nav aria-label="Связаться">${links.map(([n,u])=>`<a href="${u}">${n}</a>`).join('')}</nav>`:''}`}
+/* ---------- what the pupil has done, as a short message for the teacher ---------- */
+const parse=k=>{try{return JSON.parse(read(k))}catch(e){return null}},cnt=(n,a,b,c)=>`${n} ${n%100>10&&n%100<20?c:n%10===1?a:n%10>1&&n%10<5?b:c}`;
+function report(){return all.map(b=>{const S=b.progress&&parse(b.progress[0]);if(!S)return null;const d=Object.entries(S.d||{}).filter(([,x])=>x&&!x.ex&&x.p!==undefined&&x.p!==null),L=[];if(!d.length&&!S.hs?.length)return null;
+ const cloud=d.every(([k])=>/^\d+-\d+$/.test(k))&&!S.hs;L.push(`Заданий: ${d.length} из ${b.progress[1]}`+(cloud?`, звёзд: ${d.reduce((a,[,x])=>a+(x.p>=.85?3:x.p>=.55?2:1),0)} из ${b.progress[1]*3}`:''));
+ if(S.hs?.length){const h=S.hs[S.hs.length-1];L.push(`Пробный экзамен: ${h[1]} из 6, лучший результат ${Math.max(...S.hs.map(x=>x[1]))} из 6`)}
+ const w={};Object.entries(S.w||{}).forEach(([k,x])=>{const n=cloud?b.lessons?.[k.split('-')[0]]?.[0]:/^\d/.test(k)?'задание '+k.split(':')[0]:'теория';w[n]=(w[n]||0)+(typeof x==='object'?Object.keys(x).length:1)});const e=Object.entries(w);L.push(e.length?'Ещё путает: '+e.map(([n,c])=>`${n} (${c})`).join(', '):'Все ошибки исправлены');return{t:`${b.title}, ${b.sec}`,L}}).filter(Boolean)}
+const msg=R=>`${($('#rn').value.trim()||'Ученик')}: результат на ${new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})}\n\n${R.map(x=>x.t+'\n'+x.L.join('\n')).join('\n\n')}`;
+function result(){const R=report(),z=$('#rez');z.hidden=!R.length;if(!R.length)return;z.innerHTML=`<h2>Мой результат</h2><p>Напиши своё имя и скопируй результат, чтобы показать его учителю.</p><ul class="rl">${R.map(x=>`<li><b>${x.t}</b>${x.L.map(y=>`<span>${y}</span>`).join('')}</li>`).join('')}</ul><div class="rf"><label>Имя и класс<input id="rn" maxlength="60" autocomplete="off"></label><button type="button" class="m" id="rc">Скопировать</button></div><p id="rs" role="status"></p>`;
+ const n=$('#rn'),need=()=>{if(n.value.trim())return true;$('#rs').textContent='Сначала напиши имя.';n.focus();return false};n.value=read('daria-name')||'';n.oninput=()=>{try{localStorage.setItem('daria-name',n.value)}catch(e){}};
+ $('#rc').onclick=async()=>{if(!need())return;const t=msg(R);try{await navigator.clipboard.writeText(t);$('#rs').textContent='Скопировано. Теперь вставь сообщение в чат.'}catch(e){$('#rs').innerHTML='Выдели текст и скопируй его.<textarea readonly></textarea>';const a=$('#rs textarea');a.value=t;a.select()}};}
+const all_=()=>{draw();result()};all_();addEventListener('pageshow',e=>e.persisted&&all_());
 </script>
 </body>
 </html>
