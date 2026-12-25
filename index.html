@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Учимся с Дарьей. Русский язык</title>
+<meta name="description" content="Интерактивные книги и уроки по русскому языку: развитие речи, однородные члены предложения, подготовка к ЕГЭ.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Учимся с Дарьей. Русский язык">
+<meta property="og:description" content="Интерактивные книги: развитие речи, однородные члены предложения, подготовка к ЕГЭ.">
+<meta property="og:image" content="https://daria-lessons.github.io/covers/share.jpg">
+<meta property="og:url" content="https://daria-lessons.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="covers/oblachko.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1E2A44;--navy:#244A86;--mute:#53658A;--sun:#FFD54A;--line:#DCE7F6}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+html{background:#F3F8FF}body{font:600 18px/1.5 Nunito,system-ui,sans-serif;color:var(--ink);min-height:100vh}
+.w{max-width:1200px;margin:0 auto;padding:0 28px}
+a{color:inherit}h1,h2,h3{font-family:Comfortaa,sans-serif;font-weight:700;text-wrap:balance}
+/* first screen */
+header{background:linear-gradient(165deg,#79ABEE,#4479CC 62%,#3768B6);color:#fff;padding:44px 0 118px}
+.h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:52px;align-items:center}
+h1{font-size:clamp(38px,5.2vw,66px);line-height:1.04}.sub{font:700 25px Comfortaa,sans-serif;margin:10px 0 16px;color:#FFE693}.lead{font-size:20px;max-width:31em;text-wrap:pretty}
+.pic{position:relative}.pic>img:first-child{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:30px;border:7px solid #fff;box-shadow:0 26px 46px -18px rgba(12,32,74,.6)}
+.pic .cl{position:absolute;width:33%;left:-62px;bottom:-46px;animation:bob 3.8s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}
+.cta{display:inline-flex;align-items:center;gap:16px;margin-top:28px;background:var(--sun);color:var(--ink);text-decoration:none;border-radius:22px;padding:15px 26px;box-shadow:0 5px 0 #D9A916;font-weight:800;font-size:20px;line-height:1.25}.cta:hover{background:#FFE07A}.cta:active{transform:translateY(3px);box-shadow:0 2px 0 #D9A916}.cta small{display:block;font-size:16px;font-weight:700}
+/* shelf */
+main.w{margin-top:-73px;padding-bottom:56px}
+nav{display:flex;flex-wrap:wrap;gap:8px;background:#fff;border-radius:24px;padding:10px;width:fit-content;box-shadow:0 14px 30px -16px rgba(16,44,96,.5);margin-bottom:34px}
+nav button{font:800 18px Nunito,sans-serif;cursor:pointer;border:0;min-height:46px;padding:0 22px;border-radius:16px;background:none;color:var(--navy)}nav button:hover{background:#E9F2FE}nav button[aria-pressed=true]{background:var(--navy);color:#fff}
+#l{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:30px}
+.b{background:#fff;border-radius:26px;border:1px solid var(--line);box-shadow:0 16px 34px -24px rgba(16,44,96,.55);display:flex;flex-direction:column;padding:20px 20px 22px}
+.cv{display:block;position:relative;border-radius:5px 14px 14px 5px;overflow:hidden;box-shadow:0 1px 0 #fff,4px 5px 0 -1px #E7EDF6,5px 6px 0 -1px #C5D2E4,0 16px 22px -12px rgba(16,44,96,.5);transition:transform .22s}.cv img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}.cv::before{content:"";position:absolute;inset:0 auto 0 0;width:15px;background:var(--c);box-shadow:2px 0 4px rgba(0,0,0,.18);z-index:1}.b:hover .cv{transform:translateY(-4px)}
+.gr{align-self:flex-start;margin:22px 0 8px;font-weight:800;font-size:16px;color:var(--navy);background:#E3EEFC;border-radius:9px;padding:3px 12px}
+h3{font-size:23px;line-height:1.2;color:var(--navy)}h3 a{text-decoration:none}.ab{color:var(--mute);margin:6px 0 10px;text-wrap:pretty}
+.pr{display:flex;align-items:center;gap:12px;font-weight:800;font-size:16px;color:#2D6B4A;margin:2px 0 8px}.pr i{flex:1;height:11px;border-radius:9px;background:#E1ECE6;overflow:hidden}.pr i::after{content:"";display:block;height:100%;width:var(--p);background:#43B07B;border-radius:9px}
+ul{list-style:none;margin:2px -8px 16px}li a{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:4px 10px;border-radius:12px;text-decoration:none;font-weight:700}li a::after{content:"→";color:#8FA6C8;font-weight:800}li a:hover{background:#EAF3FF}li+li{border-top:1px solid #EDF3FB}
+.go{margin-top:auto;text-align:center;padding:12px;border-radius:16px;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;font-size:19px}.go:hover{background:#1B3765}
+/* teacher */
+.te{display:flex;align-items:center;gap:26px;flex-wrap:wrap;background:#FFF3CC;border-radius:28px;padding:28px 32px;margin-top:44px}.te img{width:116px;height:116px;border-radius:50%;object-fit:cover}.te div{flex:1 1 320px}.te h2{font-size:27px;margin-bottom:6px}.te p{text-wrap:pretty}.te nav{margin:0;box-shadow:none;background:none;padding:0}.te nav a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:15px;background:var(--navy);color:#fff;text-decoration:none;font-weight:800}
+footer.w{padding-bottom:38px;color:var(--mute)}
+:focus-visible{outline:3px solid #FF9A3D;outline-offset:3px}
+@media (max-width:860px){header{padding:24px 0 104px}.h{grid-template-columns:1fr;gap:26px}.pic{order:-1;margin:0 auto;max-width:520px}.pic .cl{left:auto;right:-8px;bottom:-34px;width:30%}.sub{font-size:21px}.lead{font-size:18px}.w{padding:0 18px}nav button{padding:0 15px;font-size:17px}.cta{width:100%;margin-top:22px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w h"><div><h1 id="h"></h1><p class="sub" id="s"></p><p class="lead" id="x"></p><a class="cta" id="c"></a></div><div class="pic"><img src="covers/hero.webp" alt="" width="960" height="630"><img class="cl" src="covers/oblachko.webp" alt=""></div></div></header>
+<main class="w"><nav id="n" aria-label="Разделы"></nav><div id="l"></div><section class="te" id="t" hidden></section></main>
+<footer class="w">Учимся с Дарьей. Русский язык</footer>
+<script src="books.js"></script>
+<script>
+const $=s=>document.querySelector(s),read=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+$('#h').textContent=SITE.title.replace(' с ',' с\u00a0');$('#s').textContent=SITE.subtitle;$('#x').textContent=SITE.text||'';
+// how much of a book is done: counted from what the book itself saved in this browser
+const share=b=>{if(!b.progress)return 0;let s;try{s=JSON.parse(read(b.progress[0]))}catch(e){}if(!s)return 0;const n=s.res?Object.values(s.res).filter(r=>r&&r.total&&r.hist&&r.hist.filter(x=>x!==null&&x!==undefined).length>=r.total).length:Object.values(s.d||{}).filter(x=>x&&x.p!==undefined&&x.p!==null).length;return Math.min(100,Math.round(n/b.progress[1]*100))};
+const all=SECTIONS.flatMap(x=>x.books.map(b=>({...b,sec:x.name})));
+function draw(){
+ const last=all.find(b=>b.folder===read('daria-last')),f=last||all[0],p=last?share(last):0;
+ $('#c').href=f.folder+'/';$('#c').innerHTML=last?`<span>Продолжить<small>${f.title}, ${f.sec}${p?` · ${p}%`:''}</small></span>`:'<span>Открыть первую книгу</span>';
+ const on=+($('#n [aria-pressed=true]')?.dataset.i||0);
+ $('#l').innerHTML=all.filter(b=>!on||b.sec===SECTIONS[on-1].name).map(b=>{const q=share(b);return `<article class="b" style="--c:${b.color||'#244A86'}"><a class="cv" href="${b.folder}/" tabindex="-1" aria-hidden="true"><img src="${b.cover}" alt=""></a><span class="gr">${b.sec}</span><h3><a href="${b.folder}/">${b.title}</a></h3><p class="ab">${b.about}</p>${q?`<div class="pr" role="img" aria-label="Пройдено ${q}%"><i style="--p:${q}%"></i>${q}%</div>`:''}${b.lessons?.length?`<ul>${b.lessons.map(([t,h])=>`<li><a href="${b.folder}/${h}">${t}</a></li>`).join('')}</ul>`:''}<a class="go" href="${b.folder}/">${q>=100?'Повторить':q?'Продолжить':'Открыть книгу'}</a></article>`}).join('')}
+$('#n').innerHTML=['Все книги',...SECTIONS.map(x=>x.name)].map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${!i}">${x}</button>`).join('');
+$('#n').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#n button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
+draw();addEventListener('pageshow',draw);
+const T=typeof TEACHER==='object'?TEACHER:{},links=[T.telegram&&['Telegram','https://t.me/'+T.telegram.replace(/^@/,'')],T.whatsapp&&['WhatsApp','https://wa.me/'+T.whatsapp.replace(/\D/g,'')],T.email&&['Почта','mailto:'+T.email]].filter(Boolean);
+if(T.about||links.length){$('#t').hidden=false;$('#t').innerHTML=`${T.photo?`<img src="${T.photo}" alt="">`:''}<div><h2>О преподавателе</h2><p>${T.about||''}</p></div>${links.length?`<nav aria-label="Связаться">${links.map(([n,u])=>`<a href="${u}">${n}</a>`).join('')}</nav>`:''}`}
+</script>
+</body>
+</html>
